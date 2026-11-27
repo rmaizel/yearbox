@@ -77,6 +77,7 @@ class syntax_plugin_yearbox extends SyntaxPlugin
         $opt['months'] = [];               // months to be displayed (csv list), e.g. 1,2,3,4... 1=Sun
         $opt['weekdays'] = [];             // weekdays which should have links (csv links)... 1=Jan
         $opt['align'] = '';                // default is centred
+        $opt['template'] = '';             // RMM: Use this to define a page template
 
         $optionsString = substr($match, 10, -2);
         $args = explode(';', $optionsString);
@@ -109,6 +110,9 @@ class syntax_plugin_yearbox extends SyntaxPlugin
                     if (in_array($value, ['left', 'right'], true)) {
                         $opt['align'] = $value;
                     }
+                    break;
+                case 'template':
+                    $opt['template'] = (!str_contains($value, ':')) ? ':' . $value : $value;
                     break;
                 default:
                     if (class_exists(Logger::class)) {
@@ -250,7 +254,7 @@ class syntax_plugin_yearbox extends SyntaxPlugin
 
         return $cal;
     }
-
+//TODO: RMM: Figure out how to incorporate the template here. How does Dokuwiki use templates?
     /**
      * @param int   $cur_day     Day of the month
      * @param int   $mth_num     Month 1..12
